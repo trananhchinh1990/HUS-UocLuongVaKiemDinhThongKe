@@ -19,19 +19,23 @@ mỗi giá trị nhận được là một biến cố có xác suất tương �
 $X$ là thời gian đi từ nhà tới trường.
 
 \begin{dinhnghia}[title={Định nghĩa (theo hàm)}]
-Biến ngẫu nhiên là một hàm đo được
+Cho không gian xác suất $(\Omega,\mathcal F,\P)$. Biến ngẫu nhiên là một hàm đo được
 \[
-X:\Omega\to\R,\qquad \omega\mapsto X(\omega)\quad(\text{giá trị quan sát được}).
+X:\Omega\to\R,\qquad \omega\mapsto X(\omega)\quad(\text{giá trị quan sát được}),
 \]
+tức là với mọi $x\in\R$ ta có $\{\omega:X(\omega)<x\}\in\mathcal F$. Khi đó
+$\P(X<x)=\P\big(\{\omega:X(\omega)<x\}\big)$ có nghĩa.
 \end{dinhnghia}
-\emph{Ghi chú:} đọc lại lý thuyết độ đo.
+\emph{Ghi chú:} đọc lại lý thuyết độ đo (điều kiện ``đo được'' chính là để $\P(X<x)$ xác định).
 
 \textbf{Bài toán:} xác định $\P(X<x)=\ ?$ Các cách tiếp cận:
 \begin{itemize}[nosep]
-  \item Xác suất cổ điển: $\P(A)=\dfrac{|A|}{|\Omega|}$.
-  \item Xác suất hình học: $\P(A)=\dfrac{\text{diện tích/thể tích}(A)}{\text{diện tích/thể tích}(\Omega)}$.
-  \item Từ dữ liệu (histogram): quan sát $X\to$ dữ liệu $\to$ histogram.
-        Khi $n\to\infty$ (nhiều dữ liệu), đường cong bao quanh histogram mô tả
+  \item Xác suất cổ điển: $\P(A)=\dfrac{|A|}{|\Omega|}$ (khi $\Omega$ hữu hạn và các kết quả đồng khả năng).
+  \item Xác suất hình học: $\P(A)=\dfrac{\text{diện tích/thể tích}(A)}{\text{diện tích/thể tích}(\Omega)}$
+        (khi $\Omega$ có độ đo hữu hạn và điểm rơi ``đều'').
+  \item Từ dữ liệu (histogram): quan sát $X\to$ dữ liệu $\to$ histogram
+        (chiều cao mỗi cột $=$ tần suất$/$độ rộng lớp, nên tổng diện tích bằng $1$).
+        Về mặt trực giác, khi $n\to\infty$ (nhiều dữ liệu), đường cong bao quanh histogram tiến tới
         \textbf{hàm mật độ} $g(x)$ của $X$, và
         \[\P(X<x)=\int_{-\infty}^{x}g(t)\,dt.\]
 \end{itemize}
@@ -48,6 +52,9 @@ g(x)\ge 0,\\[2pt]
 \]
 thì $g(x)$ được gọi là \textbf{hàm mật độ} của $X$.
 \end{dinhnghia}
+\textbf{Lưu ý.} Hàm mật độ chỉ xác định ``gần như khắp nơi'' (sửa giá trị tại hữu hạn điểm không làm đổi $\P$).
+Nếu $X$ có hàm mật độ thì $\P(X=x)=0$ với mọi $x$ và $\P(a<X<b)=\int_a^b g(t)\,dt$.
+Không phải bnn nào cũng có hàm mật độ (ví dụ bnn rời rạc).
 
 \textbf{Ví dụ 1 (phân phối đều).}
 \[
@@ -104,7 +111,8 @@ X\sim N(\mu,\sigma^2)\iff Z=\frac{X-\mu}{\sigma}\sim N(0,1).
 Giá trị của $\Phi(z)$ được tính thông qua bảng tra hoặc máy tính. Tính chất:
 \begin{itemize}[nosep]
   \item $\Phi(a)=\P(Z<a)$;\quad $\Phi(a)+\Phi(-a)=1$ (do đối xứng).
-  \item $\Phi(a)=1-\alpha\iff a=\Phi^{-1}(1-\alpha)=z_\alpha$.
+  \item $\Phi(a)=1-\alpha\iff a=\Phi^{-1}(1-\alpha)=z_\alpha$, tức $\P(Z>z_\alpha)=\alpha$
+        ($z_\alpha$ là phân vị mức $\alpha$ \emph{phía phải}).
   \item Nếu $X\sim N(\mu,\sigma^2)$ thì $\P(X<a)=\Phi\!\left(\dfrac{a-\mu}{\sigma}\right)$.
 \end{itemize}
 (Dùng $\displaystyle\int_{-\infty}^{+\infty}\frac{1}{\sqrt{2\pi}}e^{-u^2/2}du=1$ khi đổi biến.)
@@ -127,8 +135,15 @@ phần còn lại là tích phân của hàm mật độ $N(\mu+\sigma^2t,\sigma
 %====================================================================
 \subsection{Phân phối chi bình phương $\chi^2_n$}
 
-Cho $Z_1,Z_2,\dots,Z_n$ \textbf{độc lập} với nhau (độc lập toàn bộ), cùng $Z_i\sim N(0,1)$.
-Khi đó $Z_i^2\sim\chi^2_1$ và
+\begin{dinhnghia}
+$X\sim\chi^2_n$ ($n$ nguyên dương, gọi là số bậc tự do) nếu hàm mật độ có dạng
+\[
+g(x)=c\,x^{\frac n2-1}e^{-\frac x2},\quad x>0,\qquad c=\frac{1}{2^{n/2}\,\Gamma(n/2)}
+\]
+(tức $\chi^2_n=\text{Gamma}(\frac n2,\frac12)$, xem mục Gamma).
+\end{dinhnghia}
+\textbf{Định lý (cách tạo ra $\chi^2_n$).} Nếu $Z_1,Z_2,\dots,Z_n$ \textbf{độc lập} với nhau
+(độc lập toàn bộ), cùng $Z_i\sim N(0,1)$, thì $Z_i^2\sim\chi^2_1$ và
 \[
 Z_1^2+\dots+Z_n^2\sim\chi^2_n .
 \]
@@ -140,12 +155,18 @@ Z_1^2+\dots+Z_n^2\sim\chi^2_n .
 \]
 (với $t\ge\frac12$ tích phân không hội tụ).
 
-\emph{Kiểm tra bằng tính độc lập (phần chữ nhật trong vở):}
+\emph{Chứng minh định lý bằng hàm sinh moment (phần chữ nhật trong vở).}
+Với $t<\frac12$, đổi biến $u=\sqrt{1-2t}\,z$:
 \[
-\E\,e^{tZ_1^2+tZ_2^2}=\E\big(e^{tZ_1^2}\cdot e^{tZ_2^2}\big)=\E\,e^{tZ_1^2}\cdot\E\,e^{tZ_2^2}
-=\Big(\frac{1}{1-2t}\Big)^{1/2}\!\cdot\Big(\frac{1}{1-2t}\Big)^{1/2}=\frac{1}{1-2t},
+\E\,e^{tZ_i^2}=\int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi}}\,e^{-\frac{(1-2t)z^2}{2}}dz=\frac{1}{\sqrt{1-2t}} .
 \]
-đúng là hàm sinh moment của $\chi^2_2$.
+Do $Z_1,\dots,Z_n$ độc lập nên
+\[
+\E\,e^{t(Z_1^2+\cdots+Z_n^2)}=\E\big(e^{tZ_1^2}\cdots e^{tZ_n^2}\big)=\prod_{i=1}^{n}\E\,e^{tZ_i^2}
+=\Big(\frac{1}{1-2t}\Big)^{n/2},
+\]
+trùng với hàm sinh moment của $\chi^2_n$ ở trên. Vì hàm sinh moment hữu hạn trong một lân cận của $0$
+xác định duy nhất phân phối, nên $Z_1^2+\cdots+Z_n^2\sim\chi^2_n$. (Vở viết riêng trường hợp $n=2$.)
 
 \begin{ketqua}[title={Đặc trưng của $X\sim\chi^2_n$}]
 \[
@@ -154,7 +175,7 @@ Z_1^2+\dots+Z_n^2\sim\chi^2_n .
 \end{ketqua}
 
 \begin{dexuat}
-Hằng số chuẩn hóa $c=\dfrac{1}{2^{n/2}\,\Gamma(n/2)}$. Kiểm tra đặc trưng từ hàm sinh moment:
+Kiểm tra đặc trưng từ hàm sinh moment:
 $\varphi'(t)=n(1-2t)^{-\frac n2-1}\Rightarrow\E X=\varphi'(0)=n$;
 $\varphi''(t)=n(n+2)(1-2t)^{-\frac n2-2}\Rightarrow\E X^2=n(n+2)$,
 nên $\D X=n(n+2)-n^2=2n$.
@@ -180,6 +201,7 @@ nên $\D X=n(n+2)-n^2=2n$.
 \subsection{Phân phối Student $t_n$ và phân phối Fisher}
 
 \subsubsection*{Phân phối $t$ với $n$ bậc tự do}
+\textbf{Định lý (cách tạo ra $t_n$).}
 \[
 \left.\begin{aligned}
 U&\sim N(0,1)\\
@@ -188,13 +210,15 @@ U,V&\text{ độc lập}
 \end{aligned}\right\}
 \ \Longrightarrow\ T=\frac{U}{\sqrt{V/n}}\ \text{có phân phối } t \text{ với } n \text{ bậc tự do}.
 \]
-Bnn $T$ có phân phối $t$ với $n$ bậc tự do nếu hàm mật độ có dạng
+\textbf{Định nghĩa.} Bnn $T$ có phân phối $t$ với $n$ bậc tự do nếu hàm mật độ có dạng
+(và theo định lý trên, $U/\sqrt{V/n}$ có đúng mật độ này)
 \[
 g(t)=\frac{\Gamma\!\left(\frac{n+1}{2}\right)}{\Gamma\!\left(\frac n2\right)\sqrt{n\pi}}
 \left(1+\frac{t^2}{n}\right)^{-\frac{n+1}{2}} .
 \]
 \begin{ketqua}[title={Tính chất của $t_n$}]
-$\E T=0$, $\D T=\dfrac{n}{n-2}$.
+$\E T=0$ (với $n>1$), $\D T=\dfrac{n}{n-2}$ (với $n>2$). Với $n=1$ ($t_1$ là phân phối Cauchy) không tồn tại $\E T$;
+với $n=2$ thì $\D T=+\infty$.
 Khi $n\to\infty$ thì $|g(t)-g(z)|\to0$ ($g(z)$ là mật độ $N(0,1)$); trong thực hành, với $n\ge30$
 có thể xấp xỉ $t_n$ bằng $N(0,1)$.
 \end{ketqua}
@@ -214,6 +238,7 @@ có thể xấp xỉ $t_n$ bằng $N(0,1)$.
 \end{figure}
 
 \subsubsection*{Phân phối Fisher với $m,n$ bậc tự do}
+\textbf{Định lý (cách tạo ra $F_{m,n}$).}
 \[
 \left.\begin{aligned}
 U&\sim\chi^2_m\\
@@ -222,7 +247,7 @@ U,V&\text{ độc lập}
 \end{aligned}\right\}
 \ \Longrightarrow\ F=\frac{U/m}{V/n}\ \text{có phân phối Fisher với } m,n \text{ bậc tự do}.
 \]
-Bnn $X$ có phân phối Fisher với $m,n$ bậc tự do nếu hàm mật độ có dạng
+\textbf{Định nghĩa.} Bnn $X$ có phân phối Fisher với $m,n$ bậc tự do nếu hàm mật độ có dạng
 \[
 g(x)=\frac{\Gamma\!\left(\frac{m+n}{2}\right)}{\Gamma\!\left(\frac m2\right)\Gamma\!\left(\frac n2\right)}
 \left(\frac mn\right)^{\frac m2}\frac{x^{\frac m2-1}}{\left(1+\frac mn x\right)^{\frac{m+n}{2}}},\quad x>0 .
@@ -237,12 +262,12 @@ g(x)=\frac{\Gamma\!\left(\frac{m+n}{2}\right)}{\Gamma\!\left(\frac m2\right)\Gam
 %====================================================================
 \subsection{Phân phối Gamma với hai tham số $a,b$}
 
-\textbf{Phân phối mũ.} $X$ có phân phối mũ với tham số $\lambda$ nếu hàm mật độ
+\textbf{Phân phối mũ.} $X$ có phân phối mũ với tham số $\lambda>0$ nếu hàm mật độ
 \[
 g(x)=\begin{cases}\lambda e^{-\lambda x}, & x>0,\\ 0, & \text{ngược lại.}\end{cases}
 \]
 
-\textbf{Phân phối Gamma.} $X$ có phân phối Gamma với tham số $a,b$ nếu hàm mật độ có dạng
+\textbf{Phân phối Gamma.} $X$ có phân phối Gamma với tham số $a,b$ ($a>0,\ b>0$) nếu hàm mật độ có dạng
 \[
 g(x)=\frac{b^{a}}{\Gamma(a)}\,x^{a-1}e^{-bx},\quad x>0,\qquad
 \Gamma(a)=\int_0^{\infty}u^{a-1}e^{-u}\,du .
@@ -321,7 +346,9 @@ Hàm
 \[
 g_{X_2\mid X_1=x_1}(x_2)=\frac{g(x_1,x_2)}{g_{X_1}(x_1)}
 \]
-được gọi là hàm mật độ có điều kiện $X_1=x_1$ của $X_2$.
+được gọi là hàm mật độ có điều kiện $X_1=x_1$ của $X_2$ (xét các $x_1$ có $g_{X_1}(x_1)>0$).
+Vì $\P(X_1=x_1)=0$ nên $\P(X_2<x_2\mid X_1=x_1)$ được \emph{định nghĩa} bằng
+$\int_{-\infty}^{x_2}g_{X_2\mid X_1=x_1}(s)\,ds$.
 Nếu $g_{X_2\mid X_1=x_1}(x_2)$ không phụ thuộc vào $x_1$ thì $X_2$ độc lập với $X_1$.
 Trong ví dụ trên: $g_{X_2\mid X_1=x_1}(x_2)=\dfrac{e^{-x_1-x_2}}{e^{-x_1}}=e^{-x_2}=g_{X_2}(x_2)$.
 
@@ -341,11 +368,14 @@ Trong ví dụ: $\E X_1=\E X_2=1$ và
 $\E X_1X_2=\displaystyle\int_0^\infty x_1e^{-x_1}dx_1\cdot\int_0^\infty x_2e^{-x_2}dx_2=1\cdot1=1$,
 suy ra $\Cov(X_1,X_2)=0$ và hệ số tương quan
 \[
-\rho=\frac{\Cov(X_1,X_2)}{\sqrt{\D X_1\cdot\D X_2}}=0 .
+\rho=\frac{\Cov(X_1,X_2)}{\sqrt{\D X_1\cdot\D X_2}}=0
 \]
+(ở đây $\D X_1=\D X_2=1>0$ nên $\rho$ xác định). Lưu ý: độc lập $\Rightarrow\Cov=0$, nhưng chiều ngược lại
+nói chung \emph{sai}; ở ví dụ này $\Cov=0$ là hệ quả của việc $X_1,X_2$ độc lập.
 
 \subsubsection*{Phân phối chuẩn hai chiều}
-$X=(X_1,X_2)^T$ có phân phối chuẩn 2 chiều với tham số $\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho$ nếu hàm mật độ có dạng
+$X=(X_1,X_2)^T$ có phân phối chuẩn 2 chiều với tham số $\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho$
+($\sigma_1,\sigma_2>0$ và $|\rho|<1$) nếu hàm mật độ có dạng
 \begin{multline*}
 g(x_1,x_2)=\frac{1}{2\pi\sigma_1\sigma_2\sqrt{1-\rho^2}}\\
 \cdot\exp\!\left\{-\frac{1}{2(1-\rho^2)}\left[\frac{(x_1-\mu_1)^2}{\sigma_1^2}
@@ -370,6 +400,35 @@ $X_1,X_2$ độc lập $\iff\rho=0$ (nói chung chỉ có chiều ``độc lập
 \end{dexuat}
 
 %====================================================================
+\subsection{Vì sao buổi đầu ôn lại các phân phối này?}
+\emph{(Phần này mình suy ra từ cấu trúc môn học, không phải lời thầy.)}
+
+Chương 0 là ``hộp công cụ'' cho phần ước lượng và kiểm định. Mẫu ngẫu nhiên $X_1,\dots,X_n$ độc lập,
+cùng phân phối $N(\mu,\sigma^2)$ chính là một vectơ ngẫu nhiên $n$ chiều có mật độ chung bằng tích các mật độ biên.
+Gọi $\bar X$ là trung bình mẫu và $S^2$ là phương sai mẫu. Khi đó:
+\begin{enumerate}[nosep]
+  \item $\bar X\sim N(\mu,\sigma^2/n)$, nên $Z=\dfrac{\bar X-\mu}{\sigma/\sqrt n}\sim N(0,1)$:
+        khoảng tin cậy và kiểm định cho $\mu$ khi \emph{biết} $\sigma$ (dùng $\Phi$ và $z_\alpha$).
+  \item $V=\dfrac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}$: khoảng tin cậy và kiểm định cho $\sigma^2$.
+  \item $\bar X$ và $S^2$ độc lập, nên với $U=Z$ ở trên,
+        $T=\dfrac{\bar X-\mu}{S/\sqrt n}=\dfrac{U}{\sqrt{V/(n-1)}}\sim t_{n-1}$:
+        khoảng tin cậy và kiểm định cho $\mu$ khi \emph{chưa biết} $\sigma$.
+        Đây đúng là cấu trúc ``$U\sim N(0,1)$, $V\sim\chi^2$, $U,V$ độc lập'' ở định lý về $t_n$.
+  \item Hai mẫu chuẩn độc lập: $\dfrac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\sim F_{n_1-1,\,n_2-1}$:
+        so sánh hai phương sai.
+\end{enumerate}
+Các ý còn lại của buổi 1 phục vụ cùng mục đích:
+\begin{itemize}[nosep]
+  \item \textbf{Hàm sinh moment}: công cụ chứng minh phân phối của tổng các biến độc lập
+        (tổng độc lập $\Rightarrow$ tích các hàm sinh moment), như ở chứng minh $\sum Z_i^2\sim\chi^2_n$.
+  \item \textbf{Mũ và Gamma}: mô hình cho thời gian sống/thời gian chờ; tổng $n$ biến mũ độc lập tham số $\lambda$
+        là $\text{Gamma}(n,\lambda)$; $\chi^2_n$ là trường hợp riêng của Gamma.
+  \item \textbf{Mật độ chung, biên, có điều kiện}: viết hàm hợp lý $L(\theta)=\prod_i g(x_i;\theta)$ khi ước lượng tham số;
+        kỳ vọng có điều kiện $\E(X_2\mid X_1)$ là nền cho ước lượng tối ưu và hồi quy
+        (với chuẩn 2 chiều, đó là đường thẳng hồi quy có hệ số góc $\rho\sigma_2/\sigma_1$).
+  \item \textbf{Thống nhất ký hiệu} ($g$, $\Phi$, $z_\alpha$, bậc tự do) để các chương sau chỉ việc dẫn lại và tra bảng.
+\end{itemize}
+
 \subsection{Bài tập tự làm (từ trang 3, 6, 8 của vở)}
 \emph{Lưu ý: vở không ghi rõ là bài về nhà; đây là các chỗ vở để dấu ``$?$'' hoặc yêu cầu tính.
 Hộp ``Đề xuất bổ sung'' ở trên đã có gợi ý đáp án, nên làm xong rồi hãy đối chiếu.}
@@ -410,7 +469,21 @@ Hộp ``Đề xuất bổ sung'' ở trên đã có gợi ý đáp án, nên là
   \item Vectơ ngẫu nhiên: $\P(X_1<x_1,\dots,X_m<x_m)$ (vở ghi $X<x_1,\dots,X<x_m$);
         mọi cận tích phân ghi $-\infty$ cho rõ; hệ số tương quan có $\sqrt{\D X_1\cdot\D X_2}$
         (không có dấu phẩy).
-  \item Bổ sung điều kiện tồn tại: $\E T$ ($n>1$), $\D T$ ($n>2$), $\E F$ ($n>2$), $\Var F$ ($n>4$).
+  \item Bổ sung điều kiện tồn tại: $\E T$ ($n>1$), $\D T$ ($n>2$), $\E F$ ($n>2$), $\Var F$ ($n>4$)
+        (hộp $t_n$ trước đó chưa ghi các điều kiện này, nay đã ghi).
+\end{enumerate}
+\textbf{Sửa cho đúng logic toán học (không phải lỗi chép):}
+\begin{enumerate}[nosep,resume]
+  \item Đặt định nghĩa bnn trong không gian xác suất $(\Omega,\mathcal F,\P)$; ``đo được'' để $\P(X<x)$ có nghĩa.
+  \item Ghi điều kiện áp dụng của xác suất cổ điển và hình học; histogram phải chuẩn hóa (tổng diện tích $=1$),
+        và ``$n\to\infty$'' chỉ là trực giác, không phải định nghĩa.
+  \item $\chi^2_n$, $t_n$, $F_{m,n}$: tách \emph{định nghĩa} (qua mật độ) khỏi \emph{định lý} (cách tạo ra từ chuẩn);
+        phần ``kiểm tra'' hàm sinh moment của $\chi^2$ viết thành chứng minh đầy đủ
+        (tính $\E e^{tZ^2}$, dùng độc lập, dùng tính duy nhất của hàm sinh moment) thay vì chỉ làm $n=2$.
+  \item Phân phối mũ $\lambda>0$, Gamma $a,b>0$; chuẩn 2 chiều có $\sigma_1,\sigma_2>0$ và $|\rho|<1$
+        (nếu $|\rho|=1$ thì không có mật độ trên $\R^2$).
+  \item Mật độ có điều kiện: $\P(X_1=x_1)=0$ nên $\P(X_2<x_2\mid X_1=x_1)$ được định nghĩa qua mật độ có điều kiện.
+  \item Covariance: độc lập $\Rightarrow\Cov=0$, chiều ngược lại nói chung sai.
 \end{enumerate}
 
 \subsection{Những chỗ chưa chắc khi đọc chữ viết tay}
