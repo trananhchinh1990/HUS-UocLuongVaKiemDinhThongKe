@@ -1,44 +1,401 @@
-% ===== Buổi 1: Mẫu và ước lượng điểm (BẢN NHÁP - cần đối chiếu với nội dung buổi học thật) =====
-\section{Buổi 1: Mẫu và ước lượng điểm}
+\section{Buổi 1: Nhắc lại về biến ngẫu nhiên và vectơ ngẫu nhiên}
 
-\subsection{Nội dung chính}
-\begin{itemize}[leftmargin=*]
-  \item Tổng thể có tham số chưa biết ($\mu$, $\sigma^2$, $p$). Ta lấy mẫu ngẫu nhiên $X_1,\dots,X_n$ để suy ra tham số đó.
-  \item \textbf{Thống kê} là hàm của mẫu, không chứa tham số chưa biết. \textbf{Ước lượng điểm} là một thống kê $\hat\theta$ dùng để ``đoán'' $\theta$.
-\end{itemize}
+\emph{Ngày học: 01/12/2026 (Chương 0). Nội dung chép từ vở; các chỗ đã sửa lỗi
+chép và các phần bổ sung được đánh dấu trong hộp màu cam hoặc liệt kê ở mục cuối.}
 
-\subsection{Các thống kê mẫu}
-\begin{itemize}[leftmargin=*]
-  \item Trung bình mẫu: $\displaystyle \bar X=\frac1n\sum_{i=1}^n X_i$.
-  \item Phương sai mẫu hiệu chỉnh: $\displaystyle S^2=\frac1{n-1}\sum_{i=1}^n (X_i-\bar X)^2$.
-  \item Tần suất mẫu: $\displaystyle f=\frac mn$, với $m$ là số phần tử có đặc tính cần xét.
-\end{itemize}
+\pgfplotsset{
+  mini/.style={width=0.48\linewidth,height=4.3cm,axis lines=left,
+    xlabel={$x$},tick label style={font=\scriptsize},
+    ymin=0,every axis plot/.append style={thick}}
+}
 
-\subsection{Tiêu chuẩn của một ước lượng tốt}
-\begin{itemize}[leftmargin=*]
-  \item \textbf{Không chệch:} $E\hat\theta=\theta$.
-  \item \textbf{Vững:} $\hat\theta\to\theta$ theo xác suất khi $n\to\infty$.
-  \item \textbf{Hiệu quả:} trong các ước lượng không chệch, chọn cái có phương sai nhỏ nhất.
-\end{itemize}
+%====================================================================
+\subsection{Biến ngẫu nhiên và hàm mật độ}
 
-\subsection{Kết quả cần nhớ}
-\begin{tcolorbox}[colback=white,colframe=black!60]
+\textbf{Biến ngẫu nhiên} (bnn) là đại lượng mà giá trị của nó không cố định,
+mỗi giá trị nhận được là một biến cố có xác suất tương ứng.
+
+\textit{Ví dụ.} $X$ là chiều cao của người trưởng thành ở Việt Nam;
+$X$ là thời gian đi từ nhà tới trường.
+
+\begin{dinhnghia}[title={Định nghĩa (theo hàm)}]
+Biến ngẫu nhiên là một hàm đo được
 \[
-E\bar X=\mu,\quad D\bar X=\frac{\sigma^2}{n},\qquad
-ES^2=\sigma^2,\qquad
-Ef=p,\quad Df=\frac{p(1-p)}{n}.
+X:\Omega\to\R,\qquad \omega\mapsto X(\omega)\quad(\text{giá trị quan sát được}).
 \]
-\end{tcolorbox}
-$S^2$ chia cho $n-1$ (không chia cho $n$) vì khi đó $ES^2=\sigma^2$, tức $S^2$ là ước lượng không chệch của $\sigma^2$.
+\end{dinhnghia}
+\emph{Ghi chú:} đọc lại lý thuyết độ đo.
 
-\subsection{Ví dụ}
-Đo 5 sản phẩm được $10,\,12,\,11,\,13,\,14$. Khi đó
+\textbf{Bài toán:} xác định $\P(X<x)=\ ?$ Các cách tiếp cận:
+\begin{itemize}[nosep]
+  \item Xác suất cổ điển: $\P(A)=\dfrac{|A|}{|\Omega|}$.
+  \item Xác suất hình học: $\P(A)=\dfrac{\text{diện tích/thể tích}(A)}{\text{diện tích/thể tích}(\Omega)}$.
+  \item Từ dữ liệu (histogram): quan sát $X\to$ dữ liệu $\to$ histogram.
+        Khi $n\to\infty$ (nhiều dữ liệu), đường cong bao quanh histogram mô tả
+        \textbf{hàm mật độ} $g(x)$ của $X$, và
+        \[\P(X<x)=\int_{-\infty}^{x}g(t)\,dt.\]
+\end{itemize}
+
+\begin{dinhnghia}[title={Hàm mật độ của bnn}]
+Hàm $g(x)$ khả tích trên $\R$ thỏa mãn
 \[
-\bar x=\frac{10+12+11+13+14}{5}=12,\qquad
-s^2=\frac{4+0+1+1+4}{4}=2{,}5 .
+\begin{cases}
+g(x)\ge 0,\\[2pt]
+\displaystyle\int_{-\infty}^{+\infty}g(x)\,dx=1,
+\end{cases}
+\qquad\text{và}\qquad
+\P(X<x)=\int_{-\infty}^{x}g(t)\,dt
 \]
+thì $g(x)$ được gọi là \textbf{hàm mật độ} của $X$.
+\end{dinhnghia}
+
+\textbf{Ví dụ 1 (phân phối đều).}
+\[
+g(x)=\begin{cases}\dfrac{1}{b-a}, & x\in(a,b),\\[4pt] 0, & \text{ngược lại}\end{cases}
+\]
+là hàm mật độ của bnn có phân phối đều trên $(a,b)$.
+
+\textbf{Ví dụ 2 (phân phối chuẩn).}
+\[
+g(x)=\frac{1}{\sqrt{2\pi}\,\sigma}\,e^{-\frac{(x-\mu)^2}{2\sigma^2}}
+\]
+là hàm mật độ của phân phối chuẩn. Bnn $X$ có hàm mật độ như trên được gọi là bnn có
+\textbf{phân phối chuẩn}, kí hiệu $X\sim N(\mu,\sigma^2)$, trong đó $\mu,\sigma^2$ là hai
+tham số, $\sigma>0$.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[mini,title={Phân phối đều $U(1,3)$},ymax=0.8,xmin=0,xmax=4,
+  xtick={1,3},ytick={0.5}]
+\addplot[blue!70!black] coordinates {(0,0)(1,0)(1,0.5)(3,0.5)(3,0)(4,0)};
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[mini,title={Phân phối chuẩn $N(0,1)$},xmin=-4,xmax=4,
+  xtick={-2,0,2},ymax=0.5]
+\addplot[blue!70!black,domain=-4:4,samples=80]{exp(-x^2/2)/sqrt(2*pi)};
+\end{axis}
+\end{tikzpicture}
+\caption{Hàm mật độ của phân phối đều và phân phối chuẩn.}
+\end{figure}
+
+\begin{ketqua}[title={Đặc trưng của $X\sim N(\mu,\sigma^2)$}]
+Trung bình $\E X=\mu$; phương sai $\D X=\Var(X)=\sigma^2$, với
+\[
+\E X=\int_{-\infty}^{+\infty}x\,g(x)\,dx,\qquad
+\D X=\int_{-\infty}^{+\infty}(x-\E X)^2\,g(x)\,dx.
+\]
+\end{ketqua}
+
+%====================================================================
+\subsection{Phân phối chuẩn tắc}
+
+Trường hợp $\mu=0,\ \sigma=1$: $Z\sim N(0,1)$ được gọi là bnn \textbf{chuẩn tắc}. Phép chuẩn hóa:
+\[
+X\sim N(\mu,\sigma^2)\iff Z=\frac{X-\mu}{\sigma}\sim N(0,1).
+\]
+
+\textbf{Hàm phân phối của $Z$:}
+\[
+\Phi(z)=\P(Z<z)=\int_{-\infty}^{z}\frac{1}{\sqrt{2\pi}}\,e^{-\frac{x^2}{2}}\,dx .
+\]
+Giá trị của $\Phi(z)$ được tính thông qua bảng tra hoặc máy tính. Tính chất:
+\begin{itemize}[nosep]
+  \item $\Phi(a)=\P(Z<a)$;\quad $\Phi(a)+\Phi(-a)=1$ (do đối xứng).
+  \item $\Phi(a)=1-\alpha\iff a=\Phi^{-1}(1-\alpha)=z_\alpha$.
+  \item Nếu $X\sim N(\mu,\sigma^2)$ thì $\P(X<a)=\Phi\!\left(\dfrac{a-\mu}{\sigma}\right)$.
+\end{itemize}
+(Dùng $\displaystyle\int_{-\infty}^{+\infty}\frac{1}{\sqrt{2\pi}}e^{-u^2/2}du=1$ khi đổi biến.)
+
+\textbf{Hàm sinh moment} của $X\sim N(\mu,\sigma^2)$:
+\[
+\varphi(t)=\E\,e^{tX}=\frac{1}{\sqrt{2\pi}\,\sigma}\int_{-\infty}^{+\infty}e^{tx}\,
+e^{-\frac{(x-\mu)^2}{2\sigma^2}}\,dx=\ ?
+\]
+
+\begin{dexuat}
+Hoàn thành chỗ dấu ``$?$'': ghép số mũ $tx-\frac{(x-\mu)^2}{2\sigma^2}
+=-\frac{\left(x-(\mu+\sigma^2t)\right)^2}{2\sigma^2}+\mu t+\frac{\sigma^2t^2}{2}$,
+phần còn lại là tích phân của hàm mật độ $N(\mu+\sigma^2t,\sigma^2)$ nên bằng $1$. Vậy
+\[
+\varphi(t)=\exp\!\Big(\mu t+\frac{\sigma^2t^2}{2}\Big),\qquad t\in\R .
+\]
+\end{dexuat}
+
+%====================================================================
+\subsection{Phân phối chi bình phương $\chi^2_n$}
+
+Cho $Z_1,Z_2,\dots,Z_n$ \textbf{độc lập} với nhau (độc lập toàn bộ), cùng $Z_i\sim N(0,1)$.
+Khi đó $Z_i^2\sim\chi^2_1$ và
+\[
+Z_1^2+\dots+Z_n^2\sim\chi^2_n .
+\]
+
+\textbf{Hàm sinh moment} của $X\sim\chi^2_n$ (hàm mật độ $g(x)=c\,x^{\frac n2-1}e^{-\frac x2}$, $x>0$):
+\[
+\varphi(t)=\E\,e^{tX}=\int_0^{\infty}e^{tx}\cdot c\,x^{\frac n2-1}e^{-\frac x2}\,dx
+=\frac{1}{(1-2t)^{n/2}},\qquad t<\tfrac12
+\]
+(với $t\ge\frac12$ tích phân không hội tụ).
+
+\emph{Kiểm tra bằng tính độc lập (phần chữ nhật trong vở):}
+\[
+\E\,e^{tZ_1^2+tZ_2^2}=\E\big(e^{tZ_1^2}\cdot e^{tZ_2^2}\big)=\E\,e^{tZ_1^2}\cdot\E\,e^{tZ_2^2}
+=\Big(\frac{1}{1-2t}\Big)^{1/2}\!\cdot\Big(\frac{1}{1-2t}\Big)^{1/2}=\frac{1}{1-2t},
+\]
+đúng là hàm sinh moment của $\chi^2_2$.
+
+\begin{ketqua}[title={Đặc trưng của $X\sim\chi^2_n$}]
+\[
+\E X=n=\varphi'(0),\qquad \D X=2n .
+\]
+\end{ketqua}
+
+\begin{dexuat}
+Hằng số chuẩn hóa $c=\dfrac{1}{2^{n/2}\,\Gamma(n/2)}$. Kiểm tra đặc trưng từ hàm sinh moment:
+$\varphi'(t)=n(1-2t)^{-\frac n2-1}\Rightarrow\E X=\varphi'(0)=n$;
+$\varphi''(t)=n(n+2)(1-2t)^{-\frac n2-2}\Rightarrow\E X^2=n(n+2)$,
+nên $\D X=n(n+2)-n^2=2n$.
+\end{dexuat}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[mini,title={Mật độ $\chi^2_n$},xmin=0,xmax=20,ymax=0.3,
+  legend style={font=\scriptsize,at={(0.97,0.97)},anchor=north east}]
+\addplot[blue!70!black,domain=0:20,samples=100]{sqrt(x)*exp(-x/2)/2.50663};
+\addlegendentry{$n=3$}
+\addplot[red!70!black,domain=0:20,samples=100]{x^1.5*exp(-x/2)/7.51988};
+\addlegendentry{$n=5$}
+\addplot[green!50!black,domain=0:20,samples=100]{x^3*exp(-x/2)/96};
+\addlegendentry{$n=8$}
+\end{axis}
+\end{tikzpicture}
+\caption{Hàm mật độ $\chi^2_n$ lệch phải, nhận giá trị trên $(0,+\infty)$.}
+\end{figure}
+
+%====================================================================
+\subsection{Phân phối Student $t_n$ và phân phối Fisher}
+
+\subsubsection*{Phân phối $t$ với $n$ bậc tự do}
+\[
+\left.\begin{aligned}
+U&\sim N(0,1)\\
+V&\sim\chi^2_n\\
+U,V&\text{ độc lập}
+\end{aligned}\right\}
+\ \Longrightarrow\ T=\frac{U}{\sqrt{V/n}}\ \text{có phân phối } t \text{ với } n \text{ bậc tự do}.
+\]
+Bnn $T$ có phân phối $t$ với $n$ bậc tự do nếu hàm mật độ có dạng
+\[
+g(t)=\frac{\Gamma\!\left(\frac{n+1}{2}\right)}{\Gamma\!\left(\frac n2\right)\sqrt{n\pi}}
+\left(1+\frac{t^2}{n}\right)^{-\frac{n+1}{2}} .
+\]
+\begin{ketqua}[title={Tính chất của $t_n$}]
+$\E T=0$, $\D T=\dfrac{n}{n-2}$.
+Khi $n\to\infty$ thì $|g(t)-g(z)|\to0$ ($g(z)$ là mật độ $N(0,1)$); trong thực hành, với $n\ge30$
+có thể xấp xỉ $t_n$ bằng $N(0,1)$.
+\end{ketqua}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[mini,title={$t_3$ so với $N(0,1)$},xmin=-5,xmax=5,xlabel={$t$},ymax=0.5,
+  legend style={font=\scriptsize,at={(0.97,0.97)},anchor=north east}]
+\addplot[blue!70!black,domain=-5:5,samples=100]{0.36755*(1+x^2/3)^(-2)};
+\addlegendentry{$t_3$}
+\addplot[red!70!black,dashed,domain=-5:5,samples=100]{exp(-x^2/2)/sqrt(2*pi)};
+\addlegendentry{$N(0,1)$}
+\end{axis}
+\end{tikzpicture}
+\caption{Đuôi của $t_n$ nặng hơn đuôi của phân phối chuẩn tắc.}
+\end{figure}
+
+\subsubsection*{Phân phối Fisher với $m,n$ bậc tự do}
+\[
+\left.\begin{aligned}
+U&\sim\chi^2_m\\
+V&\sim\chi^2_n\\
+U,V&\text{ độc lập}
+\end{aligned}\right\}
+\ \Longrightarrow\ F=\frac{U/m}{V/n}\ \text{có phân phối Fisher với } m,n \text{ bậc tự do}.
+\]
+Bnn $X$ có phân phối Fisher với $m,n$ bậc tự do nếu hàm mật độ có dạng
+\[
+g(x)=\frac{\Gamma\!\left(\frac{m+n}{2}\right)}{\Gamma\!\left(\frac m2\right)\Gamma\!\left(\frac n2\right)}
+\left(\frac mn\right)^{\frac m2}\frac{x^{\frac m2-1}}{\left(1+\frac mn x\right)^{\frac{m+n}{2}}},\quad x>0 .
+\]
+\begin{ketqua}[title={Tính chất của $F_{m,n}$}]
+\[
+\E F=\frac{n}{n-2}\ (n>2),\qquad
+\Var F=\frac{2n^2(m+n-2)}{m(n-2)^2(n-4)}\ (n>4),\qquad F_{1,n}=t_n^2 .
+\]
+\end{ketqua}
+
+%====================================================================
+\subsection{Phân phối Gamma với hai tham số $a,b$}
+
+\textbf{Phân phối mũ.} $X$ có phân phối mũ với tham số $\lambda$ nếu hàm mật độ
+\[
+g(x)=\begin{cases}\lambda e^{-\lambda x}, & x>0,\\ 0, & \text{ngược lại.}\end{cases}
+\]
+
+\textbf{Phân phối Gamma.} $X$ có phân phối Gamma với tham số $a,b$ nếu hàm mật độ có dạng
+\[
+g(x)=\frac{b^{a}}{\Gamma(a)}\,x^{a-1}e^{-bx},\quad x>0,\qquad
+\Gamma(a)=\int_0^{\infty}u^{a-1}e^{-u}\,du .
+\]
+Với $a=1,\ b=\lambda$ thì Gamma chính là phân phối mũ.
+
+\textbf{Bài tập.} Tìm hàm sinh moment của $X\sim\text{Gamma}(a,b)$.
+
+\begin{dexuat}
+\textit{Gợi ý lời giải.} Với $t<b$:
+\[
+\E\,e^{tX}=\frac{b^a}{\Gamma(a)}\int_0^\infty x^{a-1}e^{-(b-t)x}\,dx
+=\frac{b^a}{(b-t)^a}\cdot\underbrace{\frac{(b-t)^a}{\Gamma(a)}\int_0^\infty x^{a-1}e^{-(b-t)x}dx}_{=1}
+=\Big(\frac{b}{b-t}\Big)^{a}.
+\]
+Suy ra $\E X=\dfrac ab$, $\D X=\dfrac a{b^2}$. Đối chiếu: $a=\frac n2,\ b=\frac12$ cho
+$(1-2t)^{-n/2}$, tức $\chi^2_n=\text{Gamma}(\frac n2,\frac12)$.
+\end{dexuat}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[mini,title={Mật độ mũ và Gamma},xmin=0,xmax=8,ymax=1.1,
+  legend style={font=\scriptsize,at={(0.97,0.97)},anchor=north east}]
+\addplot[blue!70!black,domain=0:8,samples=100]{exp(-x)};
+\addlegendentry{$\lambda=1$ (mũ)}
+\addplot[red!70!black,domain=0:8,samples=100]{x*exp(-x)};
+\addlegendentry{$a=2,b=1$}
+\end{axis}
+\end{tikzpicture}
+\caption{Phân phối mũ giảm dần từ $\lambda$; Gamma với $a>1$ có đỉnh tại $x=\frac{a-1}{b}$.}
+\end{figure}
+
+%====================================================================
+\subsection{Vectơ ngẫu nhiên}
+
+\begin{dinhnghia}[title={Vectơ ngẫu nhiên $m$ chiều}]
+$X=(X_1,\dots,X_m)^{T}$ với $X_1,\dots,X_m$ là các biến ngẫu nhiên; $X(\Omega)\subset\R^m$.
+Phân phối của $X$ được xác định bởi
+\[
+F(x_1,\dots,x_m)=\P(X_1<x_1,\dots,X_m<x_m).
+\]
+Nếu hàm $g(x_1,\dots,x_m)$ thỏa mãn $g\ge0$, $\displaystyle\int_{-\infty}^{\infty}\!\!\cdots\!\!\int_{-\infty}^{\infty}g\,dx_1\cdots dx_m=1$ và
+\[
+\P(X_1<x_1,\dots,X_m<x_m)=\int_{-\infty}^{x_1}\!\!\cdots\!\!\int_{-\infty}^{x_m}g(t_1,\dots,t_m)\,dt_1\cdots dt_m,
+\]
+thì $g(x_1,\dots,x_m)$ được gọi là \textbf{hàm mật độ nhiều chiều} của $X$.
+\end{dinhnghia}
+
+\textbf{Ví dụ ($m=2$).} Vectơ $X=(X_1,X_2)^T$ có hàm mật độ
+\[
+g(x_1,x_2)=\begin{cases}c\,e^{-x_1-x_2}, & x_1>0,\ x_2>0,\\ 0,&\text{ngược lại.}\end{cases}
+\]
+a) Tìm $c$. \quad b) Tính $\P(X_1<1,X_2<1)$.
+
+\textit{Giải.}
+a) Từ $\displaystyle\int_0^\infty\!\!\int_0^\infty c\,e^{-x_1-x_2}dx_1dx_2=1$ ta có
+$c\Big(\displaystyle\int_0^\infty e^{-x_1}dx_1\Big)\Big(\int_0^\infty e^{-x_2}dx_2\Big)=c\cdot1\cdot1=1$, do đó $c=1$.
+
+b) $\displaystyle\P(X_1<1,X_2<1)=\int_0^1\!\!\int_0^1 e^{-x_1-x_2}dx_1dx_2
+=\big(1-e^{-1}\big)^2=\Big(1-\frac1e\Big)^2$.
+
+\subsubsection*{Hàm mật độ biên ($m=2$)}
+\[
+g_{X_1}(x_1)=\int_{-\infty}^{\infty}g(x_1,x_2)\,dx_2,\qquad
+g_{X_2}(x_2)=\int_{-\infty}^{\infty}g(x_1,x_2)\,dx_1 .
+\]
+\[
+X_1,X_2\ \text{độc lập}\iff g(x_1,x_2)=g_{X_1}(x_1)\cdot g_{X_2}(x_2).
+\]
+Từ ví dụ: $g_{X_1}(x_1)=e^{-x_1}$ ($x_1>0$), $g_{X_2}(x_2)=e^{-x_2}$ ($x_2>0$), nên $X_1,X_2$ độc lập.
+
+\subsubsection*{Hàm mật độ có điều kiện}
+Khi $X_1=x_1$ thì $X_2$ có phân phối như thế nào, tức $\P(X_2<x_2\mid X_1=x_1)=\ ?$
+Hàm
+\[
+g_{X_2\mid X_1=x_1}(x_2)=\frac{g(x_1,x_2)}{g_{X_1}(x_1)}
+\]
+được gọi là hàm mật độ có điều kiện $X_1=x_1$ của $X_2$.
+Nếu $g_{X_2\mid X_1=x_1}(x_2)$ không phụ thuộc vào $x_1$ thì $X_2$ độc lập với $X_1$.
+Trong ví dụ trên: $g_{X_2\mid X_1=x_1}(x_2)=\dfrac{e^{-x_1-x_2}}{e^{-x_1}}=e^{-x_2}=g_{X_2}(x_2)$.
+
+Tương tự, $g_{X_1\mid X_2=x_2}(x_1)=\dfrac{g(x_1,x_2)}{g_{X_2}(x_2)}$ và
+\[
+\E(X_2\mid X_1=x_1)=\int_{-\infty}^{\infty}x_2\,g_{X_2\mid X_1=x_1}(x_2)\,dx_2 .
+\]
+
+\subsubsection*{Covariance và hệ số tương quan}
+\[
+\begin{aligned}
+\E X_1X_2&=\iint x_1x_2\,g(x_1,x_2)\,dx_1dx_2,\\
+\Cov(X_1,X_2)&=\E\big[(X_1-\E X_1)(X_2-\E X_2)\big]=\E X_1X_2-\E X_1\,\E X_2 .
+\end{aligned}
+\]
+Trong ví dụ: $\E X_1=\E X_2=1$ và
+$\E X_1X_2=\displaystyle\int_0^\infty x_1e^{-x_1}dx_1\cdot\int_0^\infty x_2e^{-x_2}dx_2=1\cdot1=1$,
+suy ra $\Cov(X_1,X_2)=0$ và hệ số tương quan
+\[
+\rho=\frac{\Cov(X_1,X_2)}{\sqrt{\D X_1\cdot\D X_2}}=0 .
+\]
+
+\subsubsection*{Phân phối chuẩn hai chiều}
+$X=(X_1,X_2)^T$ có phân phối chuẩn 2 chiều với tham số $\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho$ nếu hàm mật độ có dạng
+\begin{multline*}
+g(x_1,x_2)=\frac{1}{2\pi\sigma_1\sigma_2\sqrt{1-\rho^2}}\\
+\cdot\exp\!\left\{-\frac{1}{2(1-\rho^2)}\left[\frac{(x_1-\mu_1)^2}{\sigma_1^2}
++\frac{(x_2-\mu_2)^2}{\sigma_2^2}-2\rho\,\frac{(x_1-\mu_1)(x_2-\mu_2)}{\sigma_1\sigma_2}\right]\right\}.
+\end{multline*}
+(đồ thị là hình chuông 3D). Các hàm mật độ biên cũng là chuẩn:
+\[
+g_{X_1}(x_1)=\frac{1}{\sqrt{2\pi}\,\sigma_1}e^{-\frac{(x_1-\mu_1)^2}{2\sigma_1^2}},\qquad
+g_{X_2}(x_2)=\frac{1}{\sqrt{2\pi}\,\sigma_2}e^{-\frac{(x_2-\mu_2)^2}{2\sigma_2^2}} .
+\]
+Hàm mật độ có điều kiện $g_{X_2\mid X_1=x_1}(x_2)=\dfrac{g(x_1,x_2)}{g_{X_1}(x_1)}=\ ?$
+cũng là phân phối chuẩn; tương tự $X_1\mid X_2=x_2$ cũng có phân phối chuẩn.
+
+\begin{dexuat}
+Kết quả cụ thể (để chốt chỗ dấu ``$?$'' và dùng cho $\E(X_2\mid X_1=x_1)$ ở trên), với $|\rho|<1$:
+\begin{gather*}
+X_2\mid X_1=x_1\ \sim\ N\!\Big(\mu_2+\rho\frac{\sigma_2}{\sigma_1}(x_1-\mu_1),\ \sigma_2^2(1-\rho^2)\Big),\\
+\E(X_2\mid X_1=x_1)=\mu_2+\rho\frac{\sigma_2}{\sigma_1}(x_1-\mu_1).
+\end{gather*}
+Ngoài ra $\Cov(X_1,X_2)=\rho\sigma_1\sigma_2$, và \emph{riêng với chuẩn 2 chiều}:
+$X_1,X_2$ độc lập $\iff\rho=0$ (nói chung chỉ có chiều ``độc lập $\Rightarrow\Cov=0$'').
+\end{dexuat}
+
+%====================================================================
+\subsection{Các chỗ đã sửa so với vở}
+\begin{enumerate}[nosep]
+  \item Trang ``$\chi^2$'': \emph{độc lập đối một} $\to$ \emph{độc lập toàn bộ}
+        (tổng bình phương chuẩn cần độc lập toàn bộ); ghi rõ $Z_i\sim N(0,1)$ cho mọi $i$.
+  \item Mật độ $t_n$: hằng số là $\dfrac{\Gamma(\frac{n+1}{2})}{\Gamma(\frac n2)\sqrt{n\pi}}$
+        (vở ghi $\sqrt{2\pi}$ ở mẫu, thiếu $n$).
+  \item Phân phối Fisher: $F=\dfrac{U/m}{V/n}$ (vở ghi $V/m$ ở mẫu);
+        $\E F=\dfrac{n}{n-2}$ (vở ghi $\dfrac{n}{m-2}$);
+        $\Var F$ có thừa số $(n-4)$ ở mẫu; mật độ viết lại với thừa số $\left(\frac mn\right)^{m/2}$.
+  \item Gamma: hệ số $\dfrac{b^{a}}{\Gamma(a)}$ (vở ghi $b^n$); $\Gamma(a)=\int_0^\infty u^{a-1}e^{-u}du$
+        (vở ghi $dx$ thay vì $du$).
+  \item Vectơ ngẫu nhiên: $\P(X_1<x_1,\dots,X_m<x_m)$ (vở ghi $X<x_1,\dots,X<x_m$);
+        mọi cận tích phân ghi $-\infty$ cho rõ; hệ số tương quan có $\sqrt{\D X_1\cdot\D X_2}$
+        (không có dấu phẩy).
+  \item Bổ sung điều kiện tồn tại: $\E T$ ($n>1$), $\D T$ ($n>2$), $\E F$ ($n>2$), $\Var F$ ($n>4$).
+\end{enumerate}
+
+\subsection{Những chỗ chưa chắc khi đọc chữ viết tay}
+\begin{itemize}[nosep]
+  \item Tiêu đề mục 1 trong vở bị che bằng bút xóa, tạm đặt ``Biến ngẫu nhiên và hàm mật độ''.
+  \item Cụm ``Rời rạc toán'' (trang 1) đọc là \emph{rời rạc hóa} (cách tiếp cận bằng histogram).
+  \item Chữ viết tắt ``NT'' (trang 3) đọc là \emph{bảng tra/máy tính}.
+  \item Mẫu số của hàm mật độ có điều kiện ở trang cuối của chuẩn 2 chiều đọc là $g_{X_1}(x_1)$.
+\end{itemize}
 
 \subsection{Câu hỏi còn thắc mắc}
-\begin{itemize}[leftmargin=*]
+\begin{itemize}
   \item
 \end{itemize}
