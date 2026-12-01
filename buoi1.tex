@@ -1,0 +1,44 @@
+% ===== Buổi 1: Mẫu và ước lượng điểm (BẢN NHÁP - cần đối chiếu với nội dung buổi học thật) =====
+\section{Buổi 1: Mẫu và ước lượng điểm}
+
+\subsection{Nội dung chính}
+\begin{itemize}[leftmargin=*]
+  \item Tổng thể có tham số chưa biết ($\mu$, $\sigma^2$, $p$). Ta lấy mẫu ngẫu nhiên $X_1,\dots,X_n$ để suy ra tham số đó.
+  \item \textbf{Thống kê} là hàm của mẫu, không chứa tham số chưa biết. \textbf{Ước lượng điểm} là một thống kê $\hat\theta$ dùng để ``đoán'' $\theta$.
+\end{itemize}
+
+\subsection{Các thống kê mẫu}
+\begin{itemize}[leftmargin=*]
+  \item Trung bình mẫu: $\displaystyle \bar X=\frac1n\sum_{i=1}^n X_i$.
+  \item Phương sai mẫu hiệu chỉnh: $\displaystyle S^2=\frac1{n-1}\sum_{i=1}^n (X_i-\bar X)^2$.
+  \item Tần suất mẫu: $\displaystyle f=\frac mn$, với $m$ là số phần tử có đặc tính cần xét.
+\end{itemize}
+
+\subsection{Tiêu chuẩn của một ước lượng tốt}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Không chệch:} $E\hat\theta=\theta$.
+  \item \textbf{Vững:} $\hat\theta\to\theta$ theo xác suất khi $n\to\infty$.
+  \item \textbf{Hiệu quả:} trong các ước lượng không chệch, chọn cái có phương sai nhỏ nhất.
+\end{itemize}
+
+\subsection{Kết quả cần nhớ}
+\begin{tcolorbox}[colback=white,colframe=black!60]
+\[
+E\bar X=\mu,\quad D\bar X=\frac{\sigma^2}{n},\qquad
+ES^2=\sigma^2,\qquad
+Ef=p,\quad Df=\frac{p(1-p)}{n}.
+\]
+\end{tcolorbox}
+$S^2$ chia cho $n-1$ (không chia cho $n$) vì khi đó $ES^2=\sigma^2$, tức $S^2$ là ước lượng không chệch của $\sigma^2$.
+
+\subsection{Ví dụ}
+Đo 5 sản phẩm được $10,\,12,\,11,\,13,\,14$. Khi đó
+\[
+\bar x=\frac{10+12+11+13+14}{5}=12,\qquad
+s^2=\frac{4+0+1+1+4}{4}=2{,}5 .
+\]
+
+\subsection{Câu hỏi còn thắc mắc}
+\begin{itemize}[leftmargin=*]
+  \item
+\end{itemize}
