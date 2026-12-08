@@ -313,6 +313,75 @@ $\Cov(S)=\begin{pmatrix}\tfrac16&0&\tfrac16\\[2pt]0&\tfrac16&0\\[2pt]\tfrac16&0&
 \textbf{Bài 3.} Bảng như hộp ``Đề xuất bổ sung'' ở Ví dụ 3; $\E T=3$, $\D T=1$ (vì $\D X=2$, $\D T=\D X/2$).
 \end{dexuat}
 
+
+%====================================================================
+\subsection{Bài về nhà: chứng minh các phân phối mẫu quen thuộc}
+\emph{Các khẳng định 1)--5) trong hộp ``Một số phân phối mẫu quen thuộc'' (mục ghi bằng bút đỏ trong vở).
+Hướng chứng minh theo Demidenko (2020): Định lý 4.21, 4.22 (tr.\ 274--275), Định lý 4.30, 4.31 và
+Hệ quả 4.32 (tr.\ 282--284); cách trình bày dưới đây được viết lại, dùng phép biến đổi trực giao.}
+
+Cho $X_1,\dots,X_n$ độc lập, $X_i\sim N(\mu,\sigma^2)$. Đặt $Z_i=\dfrac{X_i-\mu}{\sigma}$, tức
+$Z=(Z_1,\dots,Z_n)\T\sim N(0,I_n)$, $\overline Z=\frac1n\sum Z_i$. Khi đó
+\[
+\overline X=\mu+\sigma\overline Z,\qquad
+\frac{(n-1)S^2}{\sigma^2}=\sum_{i=1}^n(Z_i-\overline Z)^2 .
+\]
+
+\subsubsection*{Chứng minh 1): $\overline X\sim N(\mu,\sigma^2/n)$}
+Hàm sinh moment của $X_i$ là $e^{\mu t+\sigma^2t^2/2}$ (Bài 1). Vì $X_i$ độc lập,
+\[
+\varphi_{\overline X}(t)=\prod_{i=1}^n\E e^{\frac tn X_i}
+=\Big(e^{\mu\frac tn+\frac{\sigma^2}{2}\frac{t^2}{n^2}}\Big)^n=e^{\mu t+\frac{\sigma^2}{n}\frac{t^2}{2}},
+\]
+là hàm sinh moment của $N(\mu,\sigma^2/n)$; hàm sinh moment xác định duy nhất phân phối. \qed
+
+\subsubsection*{Chứng minh 3): $\dfrac{nT}{\sigma^2}\sim\chi^2_n$}
+$\dfrac{nT}{\sigma^2}=\sum_{i=1}^n\Big(\dfrac{X_i-\mu}{\sigma}\Big)^2=\sum_{i=1}^n Z_i^2$ với $Z_i\sim N(0,1)$ độc lập toàn bộ,
+nên theo kết quả buổi 1 (tổng bình phương chuẩn tắc độc lập) tổng này có phân phối $\chi^2_n$. \qed
+
+\subsubsection*{Chứng minh 2), 4), 5): phép quay trực giao}
+\textbf{Bước 1 (dựng ma trận trực giao).} Đặt $a=\frac1{\sqrt n}(1,\dots,1)\T$, $\|a\|=1$. Bổ sung $a$ thành cơ sở trực chuẩn
+$a,q_1,\dots,q_{n-1}$ của $\R^n$ (quá trình Gram--Schmidt) và đặt $Q$ là ma trận có các hàng là $a\T,q_1\T,\dots,q_{n-1}\T$.
+Khi đó $QQ\T=I_n$.
+
+\textbf{Bước 2 (biến đổi).} Đặt $W=QZ$, $W=(W_0,W_1,\dots,W_{n-1})\T$ với $W_0=a\T Z$, $W_j=q_j\T Z$.
+Theo tính chất $AX\sim N(A\mu,A\Sigma A\T)$ của chuẩn nhiều chiều (mục 2.3):
+\[
+W\sim N\big(0,\ QI_nQ\T\big)=N(0,I_n).
+\]
+Mật độ của $N(0,I_n)$ phân tích thành tích các mật độ $N(0,1)$, nên $W_0,W_1,\dots,W_{n-1}$ là các bnn
+$N(0,1)$, \emph{độc lập toàn bộ}.
+
+\textbf{Bước 3 (biểu diễn các đại lượng theo $W$).}
+\[
+W_0=a\T Z=\frac{1}{\sqrt n}\sum Z_i=\sqrt n\,\overline Z .
+\]
+Do $Q$ trực giao nên $\sum_{j=0}^{n-1}W_j^2=W\T W=Z\T Q\T QZ=Z\T Z=\sum Z_i^2$. Vậy
+\[
+\sum_{i=1}^n(Z_i-\overline Z)^2=\sum_{i=1}^nZ_i^2-n\overline Z^{\,2}=\sum_{j=0}^{n-1}W_j^2-W_0^2=\sum_{j=1}^{n-1}W_j^2 .
+\]
+
+\textbf{2)} $\dfrac{(n-1)S^2}{\sigma^2}=\sum_{j=1}^{n-1}W_j^2$ là tổng bình phương của $n-1$ bnn $N(0,1)$ độc lập, nên $\sim\chi^2_{n-1}$. \qed
+
+\textbf{5)} $\overline X=\mu+\dfrac{\sigma}{\sqrt n}W_0$ chỉ phụ thuộc $W_0$; $S^2=\dfrac{\sigma^2}{n-1}\sum_{j\ge1}W_j^2$ chỉ phụ thuộc
+$W_1,\dots,W_{n-1}$. Vì $W_0,\dots,W_{n-1}$ độc lập toàn bộ nên $\overline X$ và $S^2$ độc lập. \qed
+
+\textbf{4)} Ta có
+\[
+\frac{\overline X-\mu}{S}\sqrt n=\frac{\sigma\overline Z}{S}\sqrt n=\frac{W_0}{\sqrt{\dfrac1{n-1}\sum_{j=1}^{n-1}W_j^2}} .
+\]
+Tử số $W_0\sim N(0,1)$, mẫu số là $\sqrt{V/(n-1)}$ với $V=\sum_{j\ge1}W_j^2\sim\chi^2_{n-1}$ độc lập với $W_0$. Theo định nghĩa
+phân phối Student ở buổi 1, tỷ số này $\sim t_{n-1}$. \qed
+
+\begin{dexuat}
+Sách chứng minh 2) bằng ma trận $A=I-\frac1n\mathbf 1\mathbf 1\T$: $A$ đối xứng, lũy đẳng, $\operatorname{tr}A=n-1$, và
+$\sum(Z_i-\overline Z)^2=Z\T AZ\sim\chi^2_{n-1}$ (Định lý 4.21, tr.\ 274). Điều kiện $Aa=0$ ở Định lý 4.30 chính là cách nói rằng
+$W_0=a\T Z$ độc lập với dạng toàn phương $Z\T AZ$. Hai cách trình bày cho cùng kết quả.
+\end{dexuat}
+
+\textbf{Ba kết quả còn lại} ($B(1,p)\to B(n,p)$, $\text{Poisson}(\lambda)\to\text{Poisson}(n\lambda)$, $\text{Mũ}(\lambda)\to\text{Gamma}(n,\lambda)$)
+đã chứng minh bằng hàm sinh moment ở hộp ``Đề xuất bổ sung'' phía trên.
+
 %====================================================================
 \subsection{Các chỗ đã sửa so với vở}
 \begin{enumerate}[nosep]
