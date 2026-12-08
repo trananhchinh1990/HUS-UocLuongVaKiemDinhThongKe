@@ -2,7 +2,3 @@
 *.log
 *.out
 *.toc
-
-# Tài liệu tham khảo có bản quyền: không đưa lên repo công khai
-tailieu/
-*Demidenko*.pdf
