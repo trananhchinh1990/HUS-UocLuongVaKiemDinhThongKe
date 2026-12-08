@@ -1,0 +1,350 @@
+\section{Buổi 2: Đặc trưng của vectơ ngẫu nhiên, chuẩn $m$ chiều và mẫu ngẫu nhiên}
+
+\emph{Ngày học: 08/12/2026 (hết Chương 0, bắt đầu Chương I: Lý thuyết mẫu). Nội dung chép từ 8 trang vở;
+các chỗ đã sửa và phần bổ sung được đánh dấu trong hộp màu cam hoặc liệt kê ở mục cuối.
+Trong vở, chữ ``$n^2$'' viết tắt cho ``ngẫu nhiên''.}
+
+\newcommand{\T}{^{\top}}
+
+%====================================================================
+\subsection{Các đặc trưng của vectơ ngẫu nhiên}
+
+Cho vectơ ngẫu nhiên $X=(X_1,\dots,X_m)\T$.
+
+\begin{dinhnghia}[title={Vectơ trung bình và ma trận hiệp phương sai}]
+\[
+\E X=\begin{pmatrix}\E X_1\\ \vdots\\ \E X_m\end{pmatrix}\ (\text{vectơ trung bình}),\qquad
+\Cov(X)=\Sigma=\begin{pmatrix}\sigma_{11}&\cdots&\sigma_{1m}\\ \vdots&\ddots&\vdots\\ \sigma_{m1}&\cdots&\sigma_{mm}\end{pmatrix},
+\]
+với mọi $i,j$:
+\[
+\sigma_{ij}=\Cov(X_i,X_j)=\E\big[(X_i-\E X_i)(X_j-\E X_j)\big]=\E(X_iX_j)-\E X_i\cdot\E X_j .
+\]
+Khi $i=j$: $\sigma_{ii}=\Cov(X_i,X_i)=\D X_i$.
+\end{dinhnghia}
+
+\textit{Ví dụ.} Cho $X,Y,Z\sim U(0,1)$, độc lập (toàn bộ). Xét
+\[
+T=\begin{pmatrix}X+Y\\ Y+Z\end{pmatrix},\qquad
+S=\begin{pmatrix}X+Y\\ X-Y\\ X+Y+Z\end{pmatrix}.
+\]
+\begin{enumerate}[label=\alph*),nosep]
+  \item Tìm $\E T$, $\Cov(T)$.
+  \item Tìm $\E S$, $\Cov(S)$.
+  \item Tìm hàm mật độ của $T$ và của $S$.
+\end{enumerate}
+
+\textbf{Lời giải a).} $\E X=\E Y=\E Z=\tfrac12$, $\D X=\D Y=\D Z=\tfrac1{12}$. Do đó
+\[
+\E T=\begin{pmatrix}\E(X+Y)\\ \E(Y+Z)\end{pmatrix}=\begin{pmatrix}1\\1\end{pmatrix}.
+\]
+Vì $X,Y,Z$ độc lập nên
+\[
+\sigma_{11}=\D(X+Y)=\D X+\D Y=\tfrac1{12}+\tfrac1{12}=\tfrac16,\qquad
+\sigma_{22}=\D(Y+Z)=\tfrac16,
+\]
+\begin{align*}
+\sigma_{12}=\sigma_{21}=\Cov(X+Y,Y+Z)&=\E\big[(X+Y)(Y+Z)\big]-\E(X+Y)\,\E(Y+Z)\\
+&=\E(XY)+\E(Y^2)+\E(XZ)+\E(YZ)-1\\
+&=\tfrac14+\tfrac13+\tfrac14+\tfrac14-1=\tfrac1{12}.
+\end{align*}
+(Vở viết gộp $\tfrac34+\tfrac13-1$; ba số $\tfrac14$ là $\E(XY),\E(XZ),\E(YZ)$ nhờ độc lập.)
+\[
+\Cov(T)=\begin{pmatrix}\tfrac16&\tfrac1{12}\\[2pt] \tfrac1{12}&\tfrac16\end{pmatrix}.
+\]
+
+\textbf{Lời giải c) cho $T$} (vở ghi nhãn ``b)''; xem mục sửa). Dùng công thức đổi biến
+\[
+g_{(U,V)}(u,v)=g\big(x(u,v),y(u,v)\big)\cdot|J|.
+\]
+Đặt $T_1=X+Y$, $T_2=Y+Z$ và giữ nguyên $X$. Khi đó
+\[
+\begin{cases}X=X\\ T_1=X+Y\\ T_2=Y+Z\end{cases}\iff
+\begin{cases}X=X\\ Y=T_1-X\\ Z=T_2-Y=T_2-T_1+X.\end{cases}
+\]
+Mật độ của $(X,Y,Z)$ là $g(x,y,z)=1$ nếu $0<x,y,z<1$, bằng $0$ nếu ngược lại. Ma trận Jacobi của
+$(x,y,z)$ theo $(x,t_1,t_2)$ là
+\[
+\begin{pmatrix}1&0&0\\-1&1&0\\1&-1&1\end{pmatrix},\qquad |J|=1.
+\]
+Vậy $g(x,t_1,t_2)=1$ khi $0<x<1,\ 0<t_1-x<1,\ 0<t_2-t_1+x<1$, và hàm mật độ của $T$ là
+\[
+g_T(t_1,t_2)=\int_0^1 g(x,t_1,t_2)\,dx\quad(\text{vở dừng ở đây}).
+\]
+
+\begin{dexuat}
+Tích phân trên là độ dài của giao ba khoảng $(0,1)$, $(t_1-1,t_1)$, $(t_1-t_2,\,t_1-t_2+1)$ theo $x$:
+\[
+g_T(t_1,t_2)=\max\Big\{0,\ \min\{1,\,t_1,\,t_1-t_2+1\}-\max\{0,\,t_1-1,\,t_1-t_2\}\Big\}.
+\]
+(Đã kiểm tra bằng mô phỏng và tích phân số: tổng mật độ bằng $1$.)
+\end{dexuat}
+
+%====================================================================
+\subsection{Các tính chất của ma trận hiệp phương sai}
+
+Cho $X,Y$ là hai vectơ ngẫu nhiên $m$ chiều và $A$ là ma trận cỡ $k\times m$ (hằng số).
+
+\begin{ketqua}
+\begin{enumerate}[nosep]
+  \item $\Cov(X+Y)=\Cov(X)+\Cov(Y)$ nếu $X,Y$ không tương quan, tức $\Cov(X,Y)=0$.
+  \item $\Cov(AX)=A\,\Cov(X)\,A\T$.
+\end{enumerate}
+\end{ketqua}
+
+\begin{dexuat}
+Ở đây $\Cov(X,Y)=\E\big[(X-\E X)(Y-\E Y)\T\big]$ là ma trận cỡ $m\times m$. Tổng quát (không cần giả thiết):
+\[
+\Cov(X+Y)=\Cov(X)+\Cov(Y)+\Cov(X,Y)+\Cov(Y,X).
+\]
+Tính chất 2 suy ra từ $\E(AX)=A\,\E X$ và
+$\Cov(AX)=\E\big[A(X-\E X)(X-\E X)\T A\T\big]=A\,\Sigma\,A\T$.
+\end{dexuat}
+
+%====================================================================
+\subsection{Phân phối chuẩn $m$ chiều}
+
+\begin{dinhnghia}[title={Phân phối chuẩn $m$ chiều}]
+Vectơ $X=(X_1,\dots,X_m)\T$ có \emph{phân phối chuẩn $m$ chiều} với vectơ trung bình $\mu$ và
+ma trận hiệp phương sai $\Sigma$ (đối xứng, xác định dương) nếu hàm mật độ có dạng
+\[
+g(x)=\frac{1}{(2\pi)^{m/2}\,|\Sigma|^{1/2}}\exp\Big\{-\frac12\,(x-\mu)\T\,\Sigma^{-1}\,(x-\mu)\Big\},\qquad x\in\R^m.
+\]
+Ký hiệu: $X\sim N_m(\mu,\Sigma)$ (hay $X\sim N(\mu,\Sigma)$). Khi đó $X-\mu\sim N(0,\Sigma)$.
+\end{dinhnghia}
+
+\subsubsection*{Phân tích giá trị riêng của $\Sigma$}
+Vì $\Sigma$ đối xứng, xác định dương nên
+\[
+\Sigma=P\,\Lambda\,P\T,\qquad \Lambda=\begin{pmatrix}\lambda_1&&0\\&\ddots&\\0&&\lambda_m\end{pmatrix},
+\]
+$\lambda_i>0$ là các giá trị riêng của $\Sigma$, $e_i$ là vectơ riêng chuẩn hóa ứng với $\lambda_i$,
+$P=[e_1\mid\cdots\mid e_m]$ (ma trận trực giao, $P\T P=I$). Định nghĩa
+\[
+\Sigma^{1/2}=P\,\Lambda^{1/2}\,P\T,\qquad \Lambda^{1/2}=\begin{pmatrix}\sqrt{\lambda_1}&&0\\&\ddots&\\0&&\sqrt{\lambda_m}\end{pmatrix},
+\qquad \Sigma^{-1/2}=P\,\Lambda^{-1/2}\,P\T .
+\]
+Hai ma trận này đối xứng, $\Sigma^{1/2}\Sigma^{1/2}=\Sigma$ và $\Sigma^{-1/2}\Sigma^{-1/2}=\Sigma^{-1}$.
+
+\begin{dexuat}
+Vở ghi $\Sigma^{1/2}=P\T\Lambda^{1/2}P$. Với quy ước $P=[e_1|\cdots|e_m]$ (các cột) thì $P\T\Lambda^{1/2}P$
+nói chung \emph{không} bình phương ra $\Sigma$; công thức đúng là $P\Lambda^{1/2}P\T$ (xem mục sửa).
+\end{dexuat}
+
+\subsubsection*{Phép biến đổi tuyến tính}
+\begin{ketqua}
+Nếu $X\sim N(\mu,\Sigma)$ thì $AX\sim N(A\mu,\,A\Sigma A\T)$
+(với $A$ cỡ $k\times m$; để $AX$ có mật độ cần $A$ hạng $k$).
+\end{ketqua}
+
+\textbf{Chuẩn hóa vectơ.} Áp dụng với $A=\Sigma^{-1/2}$:
+\[
+\Sigma^{-1/2}(X-\mu)\sim N(0,I_m),\qquad
+\Cov\big(\Sigma^{-1/2}(X-\mu)\big)=\Sigma^{-1/2}\,\Sigma\,\Sigma^{-1/2}=I_m,
+\]
+với $I_m$ là ma trận đơn vị cấp $m$.
+
+\textbf{Chuẩn hóa từng thành phần.} Đặt
+\[
+Z_1=\frac{X_1-\mu_1}{\sqrt{\sigma_{11}}},\ \dots,\ Z_m=\frac{X_m-\mu_m}{\sqrt{\sigma_{mm}}},\qquad
+Z=\begin{pmatrix}Z_1\\ \vdots\\ Z_m\end{pmatrix}.
+\]
+Khi đó $\E Z=0$, $\D Z_1=\cdots=\D Z_m=1$, $\Cov(Z_i,Z_j)=\rho_{ij}$ là hệ số tương quan giữa $X_i,X_j$, và
+$Z\sim N(0,R)$ với $R=(\rho_{ij})$ là ma trận hệ số tương quan của $X$.
+
+\textit{Ví dụ (vở để trống).} $(X_1,X_2,X_3)\T\sim N(\cdot,\cdot)$ có phân phối chuẩn; điền $\mu,\Sigma$ cụ thể tùy đề.
+
+\subsubsection*{Dạng toàn phương liên hệ với $\chi^2_m$}
+Nếu $Z_1,\dots,Z_m$ độc lập toàn bộ, $Z_i\sim N(0,1)$ thì (kết quả buổi 1)
+$Z_1^2+\cdots+Z_m^2\sim\chi^2_m$, tức $Z=(Z_1,\dots,Z_m)\T\sim N(0,I_m)\Rightarrow Z\T Z\sim\chi^2_m$.
+Áp dụng cho $Z=\Sigma^{-1/2}(X-\mu)$:
+\[
+\big(\Sigma^{-1/2}(X-\mu)\big)\T\big(\Sigma^{-1/2}(X-\mu)\big)=(X-\mu)\T\,\Sigma^{-1}\,(X-\mu)\sim\chi^2_m .
+\]
+
+\begin{dexuat}
+Vở viết ``$Z_i,Z_j$ đôi một độc lập''. Tổng bình phương cần độc lập \emph{toàn bộ}.
+Điều này đúng với $Z\sim N(0,I_m)$ vì mật độ $\prod_i\frac1{\sqrt{2\pi}}e^{-z_i^2/2}$ phân tích thành tích.
+Với vectơ chuẩn, không tương quan $\iff$ độc lập; nhưng vectơ chỉ có từng thành phần chuẩn thì không đủ.
+\end{dexuat}
+
+%====================================================================
+\subsection{Chương I. Lý thuyết mẫu}
+
+\subsubsection*{1. Mẫu ngẫu nhiên}
+Quan sát bnn $X$ trên $n$ đối tượng một cách độc lập và ghi lại kết quả: $X_i$ ghi kết quả của $X$ trên
+đối tượng $i$ ($i=1,\dots,n$). Khi đó $X_1,\dots,X_n$ là các bnn độc lập, cùng phân phối với $X$.
+
+\begin{dinhnghia}[title={Mẫu ngẫu nhiên}]
+Bộ $(X_1,\dots,X_n)$ gồm $n$ bnn độc lập, cùng phân phối với $X$ gọi là \emph{mẫu ngẫu nhiên cỡ $n$}
+quan sát $X$.
+\end{dinhnghia}
+
+\textbf{Ví dụ 1.} Hộp có $5$ bi giống hệt nhau đánh số $1,2,3,4,5$. Bnn $X$ là số đánh trên viên bi trong hộp.
+Lấy ngẫu nhiên có hoàn lại $2$ bi (lấy lần lượt từng viên rồi bỏ lại vào hộp). $X_1$ là kết quả quan sát $X$ trên
+viên $1$, $X_2$ trên viên $2$; $X_1,X_2$ độc lập, cùng phân phối với $X$:
+\[
+\begin{array}{c|ccccc}
+X&1&2&3&4&5\\\hline
+\P&\frac15&\frac15&\frac15&\frac15&\frac15
+\end{array}
+\]
+Vậy $(X_1,X_2)$ là mẫu ngẫu nhiên cỡ $2$ quan sát $X$.
+
+\subsubsection*{Thống kê}
+\begin{dinhnghia}[title={Thống kê}]
+\emph{Thống kê} $T=T(X_1,\dots,X_n)$ là một hàm đo được của mẫu ngẫu nhiên:
+$T:\R^n\to\R$ đo được Borel, nên $T(X_1,\dots,X_n)$ là một bnn. Thống kê không chứa tham số chưa biết.
+\end{dinhnghia}
+
+\textbf{Ví dụ 2.} $T=\overline X=\frac1n\sum_{i=1}^n X_i$ (trung bình mẫu) là một thống kê;
+$T=X_1$ là một thống kê; $T=X_1+X_2$ là một thống kê.
+
+\textbf{Câu hỏi.} Phân phối xác suất của thống kê $T$ được xác định như thế nào?
+
+\textbf{Ví dụ 3.} Tìm phân phối của $T=\dfrac{X_1+X_2}{2}$ trong Ví dụ 1.
+
+\textit{Lời giải.} $X_i$ có phân phối đều trên $\{1,\dots,5\}$, $i=1,2$, độc lập. Tập giá trị
+$T(\Omega)=\{1;1{,}5;2;2{,}5;3;3{,}5;4;4{,}5;5\}$.
+\begin{align*}
+\P(T=1)&=\P(X_1=X_2=1)=\P(X_1=1)\,\P(X_2=1)=\tfrac1{25},\\
+\P(T=1{,}5)&=\P(X_1=1,X_2=2)+\P(X_1=2,X_2=1)=\tfrac2{25}.
+\end{align*}
+Nhận xét: phân phối xác suất của thống kê thường khác phân phối của mẫu.
+
+\begin{dexuat}
+Hoàn thành bảng (số cặp $(x_1,x_2)$ có $x_1+x_2=2t$ chia cho $25$):
+\[
+\begin{array}{c|ccccccccc}
+T&1&1{,}5&2&2{,}5&3&3{,}5&4&4{,}5&5\\\hline
+\P&\frac1{25}&\frac2{25}&\frac3{25}&\frac4{25}&\frac5{25}&\frac4{25}&\frac3{25}&\frac2{25}&\frac1{25}
+\end{array}
+\]
+Tổng bằng $1$ và $\E T=3=\E X$; phân phối của $T$ dạng tam giác, không còn đều như $X$.
+\end{dexuat}
+
+%====================================================================
+\subsubsection*{Các đặc trưng của mẫu ngẫu nhiên}
+\begin{dinhnghia}
+\begin{itemize}[nosep]
+  \item Trung bình mẫu: $\displaystyle \overline X=\frac1n\sum_{i=1}^n X_i$.
+  \item Phương sai mẫu: $\displaystyle S^2=\frac1{n-1}\sum_{i=1}^n\big(X_i-\overline X\big)^2$.
+  \item Khi $\mu=\E X$ đã biết: $\displaystyle T=\frac1n\sum_{i=1}^n\big(X_i-\mu\big)^2$.
+\end{itemize}
+\end{dinhnghia}
+
+\textbf{Tỷ lệ mẫu.} Với biến cố $A$ (ứng với $X\in A$), $m_A$ là số lần $A$ xảy ra trong $n$ quan sát:
+\[
+\widehat P_A=\frac{m_A}{n}=\frac1n\sum_{i=1}^n \mathbb 1_A(X_i),\qquad
+\mathbb 1_A(X_i)=\begin{cases}1,&X_i\in A,\\0,&\text{ngược lại.}\end{cases}
+\]
+Vì $\mathbb 1_A(X_i)\sim B(1,p)$ với $p=\P(X\in A)$ (độc lập) nên
+$n\widehat P_A=\sum_i\mathbb 1_A(X_i)\sim B(n,p)$.
+
+%====================================================================
+\subsubsection*{Một số phân phối mẫu quen thuộc}
+\begin{ketqua}
+Nếu $X\sim N(\mu,\sigma^2)$ thì
+\begin{enumerate}[label=\arabic*),nosep]
+  \item $\overline X\sim N\!\left(\mu,\dfrac{\sigma^2}{n}\right)$;
+  \item $\dfrac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}$;
+  \item $\dfrac{nT}{\sigma^2}\sim\chi^2_{n}$;
+  \item $\dfrac{\overline X-\mu}{S}\sqrt n\sim t_{n-1}$;
+  \item $\overline X$ và $S^2$ độc lập.
+\end{enumerate}
+\end{ketqua}
+
+\textbf{Phân phối của $\overline X$.} Với $X_1,\dots,X_n\sim N(\mu,\sigma^2)$ độc lập,
+$\overline X\sim N(\cdot,\cdot)$ (tổ hợp tuyến tính của các chuẩn độc lập), với
+\[
+\E\overline X=\frac1n\,\E(X_1+\cdots+X_n)=\mu,\qquad
+\D\overline X=\frac1{n^2}\,\D\Big(\sum X_i\Big)=\frac1{n^2}\sum\D X_i=\frac1{n^2}\,n\sigma^2=\frac{\sigma^2}{n}.
+\]
+Hơn nữa:
+\begin{itemize}[nosep]
+  \item $X\sim B(1,p)\ \Rightarrow\ n\overline X\sim B(n,p)$;
+  \item $X\sim\text{Poisson}(\lambda)\ \Rightarrow\ n\overline X\sim\text{Poisson}(n\lambda)$;
+  \item $X\sim\text{Mũ}(\lambda)\ \Rightarrow\ n\overline X\sim\text{Gamma}(n,\lambda)$
+        (vở ghi thêm bằng bút chì: $\text{Gamma}(1,\lambda)$, chính là $\text{Mũ}(\lambda)$).
+\end{itemize}
+
+\begin{dexuat}
+Ba kết quả cuối đều từ hàm sinh moment của tổng $n$ bnn độc lập, cùng phân phối:
+$\varphi_{n\overline X}(t)=\big(\varphi_X(t)\big)^n$. Với
+$\varphi_{B(1,p)}=1-p+pe^t$, $\varphi_{\text{Poisson}(\lambda)}=e^{\lambda(e^t-1)}$,
+$\varphi_{\text{Mũ}(\lambda)}=\dfrac{\lambda}{\lambda-t}$ $(t<\lambda)$ ta được lần lượt
+$(1-p+pe^t)^n$, $e^{n\lambda(e^t-1)}$, $\left(\dfrac{\lambda}{\lambda-t}\right)^n$,
+là hàm sinh moment của $B(n,p)$, $\text{Poisson}(n\lambda)$, $\text{Gamma}(n,\lambda)$.
+\end{dexuat}
+
+\subsubsection*{Định lý giới hạn trung tâm (CLT)}
+Nếu \emph{chưa có phân phối của $X$} nhưng $X_1,\dots,X_n$ độc lập, cùng phân phối, $\E X=\mu$,
+$\D X=\sigma^2\in(0,\infty)$, thì
+\[
+\frac{\overline X-\mu}{\sigma}\sqrt n\ \xrightarrow{\ d\ }\ Z\sim N(0,1),\qquad n\to\infty .
+\]
+
+%====================================================================
+\subsection{Bài tập tự làm (từ trang 2, 3 của vở buổi 2)}
+\emph{Lưu ý: vở không ghi rõ bài về nhà; đây là các phần vở để dở hoặc để trống.
+Đáp số đối chiếu nằm ở hộp cuối mục, nên làm xong rồi hãy xem.}
+
+\begin{enumerate}[label=\textbf{Bài \arabic*.},leftmargin=*,itemsep=6pt]
+  \item \textit{(Trang 2 của buổi 2)} Với $X,Y,Z\sim U(0,1)$ độc lập toàn bộ và
+  $S=(X+Y,\ X-Y,\ X+Y+Z)\T$, tìm $\E S$ và $\Cov(S)$.
+  \vspace{3cm}
+
+  \item \textit{(Trang 2 của buổi 2)} Tìm hàm mật độ của $S$ ở Bài 1 (gợi ý: $S=A\,(X,Y,Z)\T$; cần $|\det A|$ và miền giá trị của $S$).
+  \vspace{3cm}
+
+  \item \textit{(Trang 3)} Hoàn thành bảng phân phối của $T=\frac{X_1+X_2}{2}$ (Ví dụ 3) rồi tính $\E T$ và $\D T$;
+  so với $\E X$ và $\D X/2$.
+  \vspace{3cm}
+
+  \item \textit{(Mục chuẩn $m$ chiều, chỗ vở để trống)} Chọn $\mu,\Sigma$ cụ thể cho $(X_1,X_2,X_3)\T\sim N(\mu,\Sigma)$ và
+  tính phân phối của $Y=X_1+X_2-X_3$ bằng $AX\sim N(A\mu,A\Sigma A\T)$.
+  \vspace{3cm}
+\end{enumerate}
+
+\begin{dexuat}[title={Đáp số đối chiếu (làm xong rồi xem)}]
+\textbf{Bài 1.} $\E S=(1,\,0,\,\tfrac32)\T$ và
+$\Cov(S)=\begin{pmatrix}\tfrac16&0&\tfrac16\\[2pt]0&\tfrac16&0\\[2pt]\tfrac16&0&\tfrac14\end{pmatrix}$.\\
+\textbf{Bài 2.} $\det A=-2$, hàm mật độ $g_S(s)=\tfrac12$ trên miền $0<s_1+s_2<2,\ 0<s_1-s_2<2,\ 0<s_3-s_1<1$, bằng $0$ ngoài miền.\\
+\textbf{Bài 3.} Bảng như hộp ``Đề xuất bổ sung'' ở Ví dụ 3; $\E T=3$, $\D T=1$ (vì $\D X=2$, $\D T=\D X/2$).
+\end{dexuat}
+
+%====================================================================
+\subsection{Các chỗ đã sửa so với vở}
+\begin{enumerate}[nosep]
+  \item $\sigma_{ij}=\E(X_iX_j)-\E X_i\cdot\E X_j$ (vở ghi thiếu một $\E$ ở vế sau); $\sigma_{ii}=\D X_i$ (vở ghi $\D X_1$).
+  \item Ví dụ $U(0,1)$: ``đôi một độc lập'' $\to$ \emph{độc lập toàn bộ}
+        (mật độ chung $g=1$ trên khối lập phương cần độc lập toàn bộ, đôi một chưa đủ).
+  \item Phần giải đổi biến ghi nhãn ``b)'' trong vở thực chất là phần c) (mật độ của $T$);
+        phần b) ($\E S$, $\Cov(S)$) và mật độ của $S$ chưa được giải, nên đưa vào bài tập.
+  \item $\Sigma^{1/2}=P\Lambda^{1/2}P\T$ (vở ghi $P\T\Lambda^{1/2}P$); thêm $\Sigma^{-1/2}=P\Lambda^{-1/2}P\T$.
+  \item $\Cov(X+Y)$: ghi đủ công thức tổng quát; $R$ thay cho ký hiệu $P$ của ma trận tương quan (tránh trùng với $P$ trong phân tích giá trị riêng).
+  \item $Z_i,Z_j$ ``đôi một độc lập'' $\to$ độc lập toàn bộ (đúng cho $Z\sim N(0,I_m)$).
+  \item Phương sai mẫu: $S^2$ và $T$ thiếu bình phương trong vở; đã viết $(X_i-\overline X)^2$, $(X_i-\mu)^2$.
+  \item Thống kê $t$: $\dfrac{\overline X-\mu}{S}\sqrt{n-1}\to\dfrac{\overline X-\mu}{S}\sqrt n$, vì $S^2$ chia cho $n-1$
+        (nếu $S^2$ chia cho $n$ thì mới là $\sqrt{n-1}$).
+  \item $\E\overline X=\frac1n\E(X_1+\cdots+X_n)$ (vở ghi $\frac12$).
+  \item Điều kiện áp dụng: $AX\sim N$ cần $X$ là vectơ chuẩn; $\Sigma$ xác định dương để có mật độ;
+        CLT cần $\sigma^2$ hữu hạn, dương.
+  \item Thống kê: bổ sung ``không chứa tham số chưa biết'', và nói rõ $T:\R^n\to\R$ đo được.
+\end{enumerate}
+
+\subsection{Những chỗ chưa chắc khi đọc chữ viết tay}
+\begin{itemize}[nosep]
+  \item Các dòng bút chì xám (``$\mathbb 1_A(X_i)\sim B(1,p)$'', $n\widehat P_A\sim B(n,p)$, $\text{Gamma}(1,\lambda)$,
+        dòng cuối của chuẩn hóa) được coi là chép thêm sau, nội dung vẫn đưa vào.
+  \item Ví dụ 2: dòng $T=X_1+X_2$ vở có gạch ngang, đọc là ``cũng là một thống kê''.
+  \item Ví dụ 1: nhãn của hàng xác suất trong bảng đọc là $\P$; chữ viết có thể là $X_5$.
+  \item Mũi tên ở đầu định nghĩa thống kê, $(\Omega,\mathcal A,\P)\to(\R,\mathcal B,\cdot)$, đọc là ánh xạ đo được vào $\R$.
+  \item Hàng cuối trang đổi biến: $g(x,t_1,t_2)=\cdots\to g(t_1,t_2)=\int_0^1\cdots dx$ vở viết vắn tắt, đã viết lại đầy đủ.
+  \item Ví dụ ``$(X_1,X_2,X_3)\T\sim N(\cdot,\cdot)$ có phân phối chuẩn'' trong vở để trống số liệu.
+\end{itemize}
+
+\subsection{Câu hỏi còn thắc mắc}
+\begin{itemize}
+  \item
+\end{itemize}
